@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         @JsonSubTypes.Type(value=DigitalProduct.class, name="digital"),
         @JsonSubTypes.Type(value=PhysicalProduct.class, name="physical")
 })
-public class Product {
+public abstract class Product {
 
     private Long id;
     private String name;
@@ -48,4 +48,6 @@ public class Product {
     public double getPrice() {
         return price;
     }
+
+    public abstract String getSummary();
 }
